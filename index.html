@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Said Asaila | Bewerber Kfz-Mechatroniker 2026/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep:        #0a0c10;
+    --bg-card:        #111520;
+    --bg-panel:       #161b28;
+    --line:           #1e2535;
+    --primary:        #1a3a6b;
+    --accent:         #e8400c;
+    --accent-2:       #f59e0b;
+    --slate:          #2d4a7a;
+    --text:           #d4daea;
+    --muted:          #6b7a99;
+    --white:          #f0f4ff;
+    --mono:           'Share Tech Mono', monospace;
+    --display:        'Barlow Condensed', sans-serif;
+    --body:           'Barlow', sans-serif;
+    --radius:         4px;
+    --transition:     0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: var(--body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    background: rgba(10, 12, 16, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: var(--display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background var(--transition);
+  }
+  .nav-cta:hover { background: #c73208; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block; width: 26px; height: 2px;
+    background: var(--text); border-radius: 1px;
+    transition: all var(--transition);
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-accent-line {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent-2) 70%, transparent);
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title .name-highlight {
+    color: var(--accent);
+    -webkit-text-stroke: 0px;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+    color: transparent;
+  }
+
+  .hero-role {
+    font-family: var(--display);
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+  }
+
+  .hero-desc {
+    max-width: 700px;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    background: rgba(22, 27, 40, 0.7);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+    border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+
+  .btn-secondary {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: var(--radius);
+    border: 2px solid var(--line);
+    transition: all var(--transition);
+  }
+  .btn-secondary:hover { border-color: var(--slate); color: var(--white); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: var(--display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 2.5rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before {
+    content: '//';
+    color: var(--muted);
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 3.5rem;
+  }
+  .section-title em {
+    font-style: normal;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    color: transparent;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg-panel); }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+  }
+  .about-text p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .about-aside { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 3px solid var(--accent);
+  }
+  .info-card-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .info-card-value {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .info-card-value.small { font-size: 0.95rem; }
+
+  .values-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+  .value-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.9rem; color: var(--text);
+  }
+  .value-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg-deep); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color var(--transition), transform var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-card:hover { border-color: var(--slate); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-card-title {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.3rem 0.7rem;
+    background: rgba(26, 58, 107, 0.3);
+    border: 1px solid var(--slate);
+    border-radius: var(--radius);
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+
+  /* Language bars */
+  .lang-item { margin-bottom: 1rem; }
+  .lang-header {
+    display: flex; justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+  .lang-name { font-size: 0.9rem; color: var(--text); }
+  .lang-level { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); }
+  .lang-bar {
+    height: 4px; background: var(--line); border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 1s ease;
+  }
+
+  /* ── PROJECTS ── */
+  #projekte { background: var(--bg-panel); }
+
+  .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 2rem;
+    transition: border-color var(--transition);
+  }
+  .project-card:hover { border-color: var(--slate); }
+
+  .project-year {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    padding-top: 4px;
+    min-width: 50px;
+  }
+
+  .project-title {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+  .project-badge {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    align-self: start;
+  }
+  .badge-diag { background: rgba(232, 64, 12, 0.15); color: var(--accent); border: 1px solid rgba(232, 64, 12, 0.3); }
+  .badge-mech { background: rgba(26, 58, 107, 0.3); color: #7eb3ff; border: 1px solid rgba(26, 58, 107, 0.5); }
+  .badge-elec { background: rgba(245, 158, 11, 0.15); color: var(--accent-2); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+  /* ── CERTS ── */
+  #zertifikate { background: var(--bg-deep); }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .cert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .cert-card:hover { border-color: var(--slate); transform: translateY(-3px); }
+
+  .cert-icon-wrap {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: rgba(26, 58, 107, 0.3);
+    border: 1px solid var(--slate);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .cert-body {}
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .cert-name {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    line-height: 1.25;
+  }
+  .cert-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  #kontakt { background: var(--bg-panel); }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .contact-item-icon {
+    font-size: 1.3rem; flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: rgba(232, 64, 12, 0.1);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-item-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .contact-item-value {
+    font-size: 0.9rem; color: var(--text);
+    word-break: break-word;
+  }
+  .contact-item-value a { color: var(--text); text-decoration: none; }
+  .contact-item-value a:hover { color: var(--accent); }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .form-input, .form-textarea {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    width: 100%;
+    transition: border-color var(--transition);
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--slate); }
+  .form-textarea { resize: vertical; min-height: 140px; }
+  ::placeholder { color: var(--muted); }
+
+  .form-submit {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.5rem;
+    background: var(--accent);
+    color: var(--white);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: transparent; color: var(--accent); }
+
+  .form-note {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--line);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--accent); }
+
+  .footer-legal {
+    display: flex; gap: 2rem;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .footer-legal a {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color var(--transition);
+  }
+  .footer-legal a:hover { color: var(--accent); }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 64px; left: 0; right: 0;
+    background: rgba(10, 12, 16, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 1.5rem;
+    z-index: 99;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .project-card { grid-template-columns: 1fr; gap: 0.75rem; }
+    .project-year { font-size: 0.75rem; }
+    nav .nav-links, nav .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.25rem; }
+    nav { padding: 0 1.25rem; }
+    #home { padding: 90px 1.25rem 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1rem; }
+    .stat-number { font-size: 2rem; }
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .scroll-indicator span {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 20px; height: 30px;
+    border: 1px solid var(--muted);
+    border-radius: 10px;
+    position: relative;
+  }
+  .scroll-arrow::after {
+    content: '';
+    position: absolute;
+    top: 6px; left: 50%;
+    transform: translateX(-50%);
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: scrollDot 1.8s ease infinite;
+  }
+  @keyframes scrollDot {
+    0% { top: 6px; opacity: 1; }
+    80% { top: 18px; opacity: 0.2; }
+    100% { top: 6px; opacity: 0; }
+  }
+
+  /* ── TECH STRIP ── */
+  .tech-strip {
+    background: var(--bg-card);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 0.85rem 2.5rem;
+    overflow: hidden;
+  }
+  .tech-strip-inner {
+    display: flex; gap: 3rem;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+  .tech-strip-inner span {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .tech-strip-inner span.sep { color: var(--accent); }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text);
+    z-index: 999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  
+
+  /* ── Video Section ── */
+  #video {
+    background: var(--bg-deep);
+    padding: 6rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #video::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(26,58,107,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(232,64,12,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .video-inner {
+    max-width: 900px; margin: 0 auto;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+
+  .video-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .video-label::before { content: '//'; color: var(--muted); }
+
+  .video-title {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .video-title em {
+    font-style: normal;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    color: transparent;
+  }
+
+  .video-subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .video-wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow:
+      0 0 0 1px rgba(26,58,107,0.3),
+      0 24px 80px rgba(0,0,0,0.6),
+      0 0 60px rgba(232,64,12,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+    background: #000;
+    transition: box-shadow 0.4s ease;
+  }
+  .video-wrapper:hover {
+    box-shadow:
+      0 0 0 1px rgba(26,58,107,0.5),
+      0 32px 100px rgba(0,0,0,0.7),
+      0 0 80px rgba(232,64,12,0.1),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  /* Accent line on top of the player */
+  .video-wrapper::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; z-index: 2;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  .video-player {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    background: #000;
+  }
+
+  /* Custom video controls color via accent (Chrome/Edge) */
+  .video-player::-webkit-media-controls-panel { background: rgba(10,12,16,0.95); }
+  .video-player::-webkit-media-controls-play-button { color: var(--accent); }
+  .video-player::-webkit-media-controls-current-time-display,
+  .video-player::-webkit-media-controls-time-remaining-display { color: var(--text); }
+
+  .video-meta {
+    display: flex; align-items: center; justify-content: center; gap: 2rem;
+    margin-top: 1.75rem; flex-wrap: wrap;
+  }
+  .video-meta-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .video-meta-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    #video { padding: 4rem 1.25rem; }
+    .video-wrapper { border-radius: 8px; }
+  }
+
+  /* ── Contact full-width grid ── */
+  .contact-layout--full { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-info--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .contact-intro {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── Legal Modals ── */
+  .legal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(5, 7, 12, 0.88);
+    backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+    padding: 1.5rem;
+  }
+  .legal-overlay.open { display: flex; }
+
+  .legal-modal {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    width: 100%; max-width: 760px;
+    max-height: 88vh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    animation: modalIn 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0)   scale(1); }
+  }
+
+  .legal-modal-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 2rem 2rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .legal-modal-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  .legal-modal-title {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+  }
+  .legal-close {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 1rem;
+    width: 36px; height: 36px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all var(--transition);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .legal-close:hover { border-color: var(--accent); color: var(--accent); }
+
+  .legal-modal-body {
+    overflow-y: auto; padding: 2rem;
+    display: flex; flex-direction: column; gap: 1.75rem;
+  }
+  .legal-modal-body::-webkit-scrollbar { width: 3px; }
+  .legal-modal-body::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  .legal-block h3 {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .legal-block p {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 0.6rem;
+  }
+  .legal-block ul {
+    list-style: none; padding: 0;
+    display: flex; flex-direction: column; gap: 0.35rem;
+    margin: 0.5rem 0;
+  }
+  .legal-block ul li {
+    font-size: 0.88rem;
+    color: var(--text);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .legal-block ul li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+  .legal-block a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .legal-block a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Said<span>.</span>Asaila</a>
+  <ul class="nav-links">
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#skills">Kompetenzen</a></li>
+    <li><a href="#projekte">Praxis</a></li>
+    <li><a href="#zertifikate">Zertifikate</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Jetzt kontaktieren</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobileMenu()">Über mich</a>
+  <a href="#skills" onclick="closeMobileMenu()">Kompetenzen</a>
+  <a href="#projekte" onclick="closeMobileMenu()">Praxis</a>
+  <a href="#zertifikate" onclick="closeMobileMenu()">Zertifikate</a>
+  <a href="#kontakt" onclick="closeMobileMenu()">Kontakt</a>
+</div>
+
+<!-- TECH STRIP -->
+<div class="tech-strip" style="margin-top: 64px;">
+  <div class="tech-strip-inner">
+    <span>OBD-II Diagnose</span><span class="sep">✦</span>
+    <span>CAN-Bus Systeme</span><span class="sep">✦</span>
+    <span>Schaltplananalyse</span><span class="sep">✦</span>
+    <span>ECU Grundlagen</span><span class="sep">✦</span>
+    <span>Hybrid &amp; Elektrofahrzeuge</span><span class="sep">✦</span>
+    <span>Bremsanlagen</span><span class="sep">✦</span>
+    <span>Motordiagnose</span><span class="sep">✦</span>
+    <span>Fahrwerktechnik</span><span class="sep">✦</span>
+    <span>Fehlercode-Analyse</span><span class="sep">✦</span>
+    <span>Kfz-Elektronik</span><span class="sep">✦</span>
+    <!-- Duplicate for seamless loop -->
+    <span>OBD-II Diagnose</span><span class="sep">✦</span>
+    <span>CAN-Bus Systeme</span><span class="sep">✦</span>
+    <span>Schaltplananalyse</span><span class="sep">✦</span>
+    <span>ECU Grundlagen</span><span class="sep">✦</span>
+    <span>Hybrid &amp; Elektrofahrzeuge</span><span class="sep">✦</span>
+    <span>Bremsanlagen</span><span class="sep">✦</span>
+    <span>Motordiagnose</span><span class="sep">✦</span>
+    <span>Fahrwerktechnik</span><span class="sep">✦</span>
+    <span>Fehlercode-Analyse</span><span class="sep">✦</span>
+    <span>Kfz-Elektronik</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-accent-line"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Bewerber 2026 / 2027</div>
+    <h1 class="hero-title">
+      <span class="name-highlight">Said</span><br>
+      <span class="name-highlight">Asaila</span><br>
+      <span class="outline">Kfz-Mech&shy;atroniker</span>
+    </h1>
+    <p class="hero-role">Bewerber für eine Ausbildung zum Kfz-Mechatroniker · Pkw-Technik · 2026/2027</p>
+    <p class="hero-desc">
+      Fahrzeugtechnik ist für mich keine Berufsbezeichnung – es ist eine Leidenschaft. Mit einer technischen Ausbildung in Fahrzeugdiagnose und Elektronik aus Marokko und gutem Wissen über OBD-Systeme, CAN-Bus und Schaltplananalyse bringe ich eine solide Basis mit. Mein Ziel: die präzisen deutschen Kfz-Standards zu erlernen und zu meistern.
+    </p>
+    <div class="hero-btns">
+      <a href="#projekte" class="btn-primary">Meine Praxis ansehen</a>
+      <a href="#kontakt" class="btn-secondary">Kontakt aufnehmen</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">B2</div>
+        <div class="stat-label">Deutsch (TELC)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Fachzertifikate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">22</div>
+        <div class="stat-label">Jahre alt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="video-inner fade-up">
+    <div class="video-label">Persönliche Vorstellung</div>
+    <h2 class="video-title">Lernen Sie mich <em>kennen</em></h2>
+    <p class="video-subtitle">Ein kurzes Video, in dem ich mich und meine Motivation für die Ausbildung vorstelle.</p>
+    <div class="video-wrapper">
+      <video
+        class="video-player"
+        controls
+        preload="metadata"
+        poster=""
+      >
+        <source src="motivation.MP4" type="video/mp4">
+        Ihr Browser unterstützt das HTML5-Videoelement nicht. Bitte aktualisieren Sie Ihren Browser.
+      </video>
+    </div>
+    <div class="video-meta">
+      <div class="video-meta-item">
+        <div class="video-meta-dot"></div>
+        Persönliche Vorstellung
+      </div>
+      <div class="video-meta-item">
+        <div class="video-meta-dot"></div>
+        Said Asaila · 2025
+      </div>
+      <div class="video-meta-item">
+        <div class="video-meta-dot"></div>
+        Auf Deutsch
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">01 — Über mich</div>
+    <h2 class="section-title">Wer ich <em>bin</em></h2>
+    <div class="about-layout">
+      <div class="about-text">
+        <p>
+          Ich bin <strong>Said Asaila</strong>, 22 Jahre alt, und ich bringe eine tiefe Leidenschaft für moderne Fahrzeugtechnik mit. In Marokko habe ich den Berufsabschluss als <strong>Fachtechniker für Fahrzeugdiagnose und Elektronik</strong> erworben und dort in Werkstätten praktische Erfahrungen gesammelt – von der Grundwartung bis hin zur elektronischen Fehlerdiagnose mit OBD-II-Scannern.
+        </p>
+        <p>
+          Mein <strong>Abitur (Baccalauréat)</strong> habe ich in der Fachrichtung <strong>Physikwissenschaften</strong> abgelegt, was mir ein fundiertes Verständnis für Elektronik, Elektrotechnik und physikalische Zusammenhänge in modernen Antriebssystemen gegeben hat.
+        </p>
+        <p>
+          Deutschland ist für mich nicht nur ein Ziel – es ist die <strong>beste Adresse weltweit für Qualität in der Automobiltechnik</strong>. Marken wie Volkswagen, BMW, Mercedes-Benz und Audi setzen globale Standards. Ich möchte diese Standards nicht nur kennen, sondern <strong>beherrschen</strong>. Eine Ausbildung in Deutschland ist der direkteste Weg dorthin.
+        </p>
+        <p>
+          Ich lerne schnell, arbeite strukturiert und komme pünktlich und zuverlässig. Das sind keine Floskeln – das sind <strong>Werte, die ich in meiner Arbeit täglich beweise</strong>.
+        </p>
+      </div>
+      <div class="about-aside">
+        <div class="info-card">
+          <div class="info-card-label">Ausbildungsgesuch</div>
+          <div class="info-card-value">Kfz-Mechatroniker für Pkw-Technik</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Ausbildungsbeginn</div>
+          <div class="info-card-value">September 2026 oder 2027</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Abschlüsse</div>
+          <div class="info-card-value small">Fachtechniker – Fahrzeugdiagnose & Elektronik (Marokko)<br>Baccalauréat – Physikwissenschaften</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Meine Kernwerte</div>
+          <div class="values-list">
+            <div class="value-item"><div class="value-dot"></div>Zuverlässigkeit & Pünktlichkeit</div>
+            <div class="value-item"><div class="value-dot"></div>Strukturiertes, präzises Arbeiten</div>
+            <div class="value-item"><div class="value-dot"></div>Hohe Lernbereitschaft</div>
+            <div class="value-item"><div class="value-dot"></div>Teamfähigkeit & Respekt</div>
+            <div class="value-item"><div class="value-dot"></div>Technische Neugier</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">02 — Qualifikationen</div>
+    <h2 class="section-title">Kompetenzen & <em>Fähigkeiten</em></h2>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-up">
+        <span class="skill-icon">🔌</span>
+        <div class="skill-card-title">Fahrzeugdiagnose & Elektronik</div>
+        <div class="skill-tags">
+          <span class="skill-tag">OBD-II Scanner</span>
+          <span class="skill-tag">ECU Grundlagen</span>
+          <span class="skill-tag">CAN-Bus</span>
+          <span class="skill-tag">Schaltplananalyse</span>
+          <span class="skill-tag">Fehlercodeauswertung</span>
+          <span class="skill-tag">Sensortechnik</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up">
+        <span class="skill-icon">⚙️</span>
+        <div class="skill-card-title">Wartung & Mechanik</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Motordiagnose</span>
+          <span class="skill-tag">Bremsanlagen</span>
+          <span class="skill-tag">Fahrwerktechnik</span>
+          <span class="skill-tag">Ölwechsel & Inspektion</span>
+          <span class="skill-tag">Luftfilter & Riemen</span>
+          <span class="skill-tag">Kühlsystem</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up">
+        <span class="skill-icon">⚡</span>
+        <div class="skill-card-title">Zukunfts-Technologie</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Hybridantriebe</span>
+          <span class="skill-tag">Elektrofahrzeuge</span>
+          <span class="skill-tag">Hochvoltsysteme (Grundlagen)</span>
+          <span class="skill-tag">Energiemanagement</span>
+          <span class="skill-tag">Rekuperationssysteme</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-card-title">Sprachkenntnisse</div>
+        <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+          <div class="lang-item">
+            <div class="lang-header">
+              <span class="lang-name">Arabisch</span>
+              <span class="lang-level">Muttersprache</span>
+            </div>
+            <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-header">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-level">TELC B2</span>
+            </div>
+            <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-header">
+              <span class="lang-name">Englisch</span>
+              <span class="lang-level">Sehr gut</span>
+            </div>
+            <div class="lang-bar"><div class="lang-fill" style="width:80%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-header">
+              <span class="lang-name">Französisch</span>
+              <span class="lang-level">Anfänger</span>
+            </div>
+            <div class="lang-bar"><div class="lang-fill" style="width:25%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projekte">
+  <div class="section-inner">
+    <div class="section-label">03 — Berufspraxis</div>
+    <h2 class="section-title">Praxis & <em>Projekte</em></h2>
+    <div class="projects-list">
+
+      <div class="project-card fade-up">
+        <div class="project-year">2025</div>
+        <div>
+          <div class="project-title">Elektronische Fehlerdiagnose mit OBD-II</div>
+          <div class="project-desc">Eigenständige Fehlerdiagnose an mehreren Pkw-Modellen verschiedener Hersteller mithilfe professioneller OBD-II-Scanner. Auslesen, Interpretieren und Dokumentieren von Fehlercodes (DTCs), anschließende Ursachenanalyse und Einleitung gezielter Reparaturmaßnahmen. Besonderer Fokus auf Motorsteuerungssysteme und Abgastechnik.</div>
+        </div>
+        <div class="project-badge badge-diag">Diagnose</div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-year">2025</div>
+        <div>
+          <div class="project-title">Schaltplananalyse & Kabelbaum-Diagnose</div>
+          <div class="project-desc">Analyse von Fahrzeugschaltplänen zur systematischen Eingrenzung elektrischer Fehler in Beleuchtungs-, Sensor- und Steuergerätenetzwerken. Durchführung von Messungen mit Multimeter und Oszilloskop zur Spannungs- und Widerstandsprüfung. Lokalisierung und Behebung von Kabelbrüchen sowie Steckverbinderkorrosion.</div>
+        </div>
+        <div class="project-badge badge-elec">Elektrik</div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-year">2024</div>
+        <div>
+          <div class="project-title">Brems- und Fahrwerkinspektion</div>
+          <div class="project-desc">Vollständige Inspektion und Instandsetzung von Bremsanlagen (Scheibenbremsen, Bremsbeläge, Bremssättel) sowie Fahrwerkskomponenten (Stoßdämpfer, Spurstangen, Radlager). Prüfung der Fahrzeuge auf Sicherheitsmängel nach standardisierten Checklisten und Dokumentation der durchgeführten Arbeiten im Werkstatt-Management-System.</div>
+        </div>
+        <div class="project-badge badge-mech">Mechanik</div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-year">2024</div>
+        <div>
+          <div class="project-title">Wartung & Inspektion nach Herstellervorgaben</div>
+          <div class="project-desc">Durchführung regelmäßiger Fahrzeugwartungen gemäß Herstellervorgaben, einschließlich Motorölwechsel, Filterwechsel (Luft, Öl, Kraftstoff, Innenraum), Zündkerzenprüfung sowie Kontrolle und Auffüllung aller Betriebsflüssigkeiten. Sicherstellung der Einhaltung von Wartungsintervallen und Rückmeldung kritischer Befunde an den Kunden.</div>
+        </div>
+        <div class="project-badge badge-mech">Wartung</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="zertifikate">
+  <div class="section-inner">
+    <div class="section-label">04 — Nachweise</div>
+    <h2 class="section-title">Zertifikate & <em>Weiterbildung</em></h2>
+    <div class="certs-grid">
+
+      <div class="cert-card fade-up">
+        <div class="cert-icon-wrap">🇩🇪</div>
+        <div class="cert-body">
+          <div class="cert-issuer">TELC GmbH</div>
+          <div class="cert-name">TELC B2 Zertifikat — Deutsch</div>
+          <div class="cert-date">2025 – 2026</div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-icon-wrap">⚡</div>
+        <div class="cert-body">
+          <div class="cert-issuer">DENSO Technik</div>
+          <div class="cert-name">Grundlagen von Hybrid- und Elektrofahrzeugen</div>
+          <div class="cert-date">November 2025</div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-icon-wrap">🔧</div>
+        <div class="cert-body">
+          <div class="cert-issuer">DENSO Technik</div>
+          <div class="cert-name">Motormanagementsystem</div>
+          <div class="cert-date">November 2025</div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-icon-wrap">🚗</div>
+        <div class="cert-body">
+          <div class="cert-issuer">Alison</div>
+          <div class="cert-name">Comprehensive Car Mechanic Training</div>
+          <div class="cert-date">August 2025</div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up">
+        <div class="cert-icon-wrap">📋</div>
+        <div class="cert-body">
+          <div class="cert-issuer">Alison</div>
+          <div class="cert-name">Diagnose Basic Car Electrical Problems Using Wiring Diagrams</div>
+          <div class="cert-date">Mai 2025</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="section-inner">
+    <div class="section-label">05 — Kontakt</div>
+    <h2 class="section-title">Jetzt <em>Kontakt</em> aufnehmen</h2>
+    <div class="contact-layout contact-layout--full">
+      <div class="contact-info contact-info--grid">
+        <p class="contact-intro">Sie suchen einen motivierten, technisch versierten Auszubildenden, der mit Herz und Verstand an die Arbeit geht? Kontaktieren Sie mich direkt – auf Deutsch oder Englisch.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Anschrift</div>
+            <div class="contact-item-value">Hay Nahda, rue Al Istiklal N37<br>Fquih Ben Salah 23200, Marokko</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Telefon</div>
+            <div class="contact-item-value">
+              <a href="tel:+212608047672">+212 608 047 672</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">E-Mail</div>
+            <div class="contact-item-value">
+              <a href="mailto:said.business.acc@gmail.com">said.business.acc@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">
+              <a href="https://www.linkedin.com/in/said-asaila-456422328" target="_blank" rel="noopener noreferrer">Said Asaila auf LinkedIn →</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📸</div>
+          <div>
+            <div class="contact-item-label">Instagram</div>
+            <div class="contact-item-value">
+              <a href="https://www.instagram.com/said__asaila?igsh=a3k2emxpcXM1Ymxr&utm_source=qr" target="_blank" rel="noopener noreferrer">@said__asaila →</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💬</div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value">
+              <a href="https://wa.me/212608047672" target="_blank" rel="noopener noreferrer">+212 608 047 672 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Said<span>.</span>Asaila</div>
+  <div class="footer-legal">
+    <a href="#impressum" onclick="openLegal('impressum-overlay', event)">Impressum</a>
+    <a href="#datenschutz" onclick="openLegal('datenschutz-overlay', event)">Datenschutzerklärung</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+  <p class="footer-copy">
+    © 2025 Said Asaila · Bewerbung als Kfz-Mechatroniker für Pkw-Technik 2026/2027<br>
+    Alle Angaben ohne Gewähr. Erstellt zum Zweck der Ausbildungsbewerbung.
+  </p>
+</footer>
+
+<!-- ── IMPRESSUM MODAL ── -->
+<div class="legal-overlay" id="impressum-overlay">
+  <div class="legal-modal">
+    <div class="legal-modal-header">
+      <div>
+        <div class="legal-modal-eyebrow">Rechtliches</div>
+        <h2 class="legal-modal-title">Impressum</h2>
+      </div>
+      <button class="legal-close" onclick="closeLegal('impressum-overlay')" aria-label="Schließen">✕</button>
+    </div>
+    <div class="legal-modal-body">
+
+      <div class="legal-block">
+        <h3>Angaben gemäß § 5 TMG (analog)</h3>
+        <p>Said Asaila<br>
+        Hay Nahda, rue Al Istiklal N37<br>
+        Fquih Ben Salah 23200<br>
+        Marokko</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>Kontakt</h3>
+        <p>Telefon: <a href="tel:+212608047672">+212 608 047 672</a><br>
+        E-Mail: <a href="mailto:said.business.acc@gmail.com">said.business.acc@gmail.com</a><br>
+        WhatsApp: <a href="https://wa.me/212608047672" target="_blank" rel="noopener">+212 608 047 672</a></p>
+      </div>
+
+      <div class="legal-block">
+        <h3>Zweck dieser Website</h3>
+        <p>Diese Website dient ausschließlich der persönlichen Bewerbung von Said Asaila für eine Ausbildungsstelle als Kfz-Mechatroniker für Pkw-Technik in Deutschland. Sie stellt keine gewerbliche Tätigkeit dar und wird nicht kommerziell betrieben.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>Verantwortlich für den Inhalt</h3>
+        <p>Said Asaila (Privatperson)<br>
+        Anschrift wie oben angegeben.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>Haftungsausschluss</h3>
+        <p>Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Als Privatperson bin ich nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen. Eine Haftung für externe Links ist ausgeschlossen, solange keine konkreten Rechtsverletzungen bekannt sind.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>Urheberrecht</h3>
+        <p>Die durch den Seitenbetreiber erstellten Inhalte und Werke auf dieser Website unterliegen dem marokkanischen und international anerkannten Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>Hinweis</h3>
+        <p>Dieses Impressum wurde nach bestem Wissen und Gewissen für eine private Bewerbungswebsite erstellt. Da der Seitenbetreiber seinen Wohnsitz außerhalb Deutschlands hat, gelten die deutschen Impressumspflichten (§ 5 TMG) nicht unmittelbar. Die freiwillige Angabe erfolgt im Sinne der Transparenz gegenüber deutschen Arbeitgebern.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── DATENSCHUTZ MODAL ── -->
+<div class="legal-overlay" id="datenschutz-overlay">
+  <div class="legal-modal">
+    <div class="legal-modal-header">
+      <div>
+        <div class="legal-modal-eyebrow">Rechtliches</div>
+        <h2 class="legal-modal-title">Datenschutzerklärung</h2>
+      </div>
+      <button class="legal-close" onclick="closeLegal('datenschutz-overlay')" aria-label="Schließen">✕</button>
+    </div>
+    <div class="legal-modal-body">
+
+      <div class="legal-block">
+        <h3>1. Verantwortlicher</h3>
+        <p>Said Asaila<br>
+        Hay Nahda, rue Al Istiklal N37<br>
+        Fquih Ben Salah 23200, Marokko<br>
+        E-Mail: <a href="mailto:said.business.acc@gmail.com">said.business.acc@gmail.com</a></p>
+      </div>
+
+      <div class="legal-block">
+        <h3>2. Zweck der Datenverarbeitung</h3>
+        <p>Diese Website dient ausschließlich der persönlichen Bewerbung für eine Ausbildungsstelle. Es werden keine personenbezogenen Daten aktiv durch den Websitebetreiber erhoben, gespeichert oder verarbeitet. Es existiert kein Kontaktformular, kein Newsletter und kein Tracking-System.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>3. Hosting & technische Infrastruktur</h3>
+        <p>Diese Website wird über <strong>GitHub Pages</strong> gehostet (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). Beim Aufruf der Website werden vom Hosting-Anbieter automatisch Server-Logfiles erfasst, die folgende Daten enthalten können:</p>
+        <ul>
+          <li>IP-Adresse des anfragenden Geräts</li>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>Browsertyp und -version</li>
+          <li>Betriebssystem</li>
+          <li>Referrer-URL</li>
+        </ul>
+        <p>Diese Daten werden von GitHub verarbeitet und unterliegen der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>. Der Websitebetreiber hat keinen Zugriff auf diese Logfiles.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>4. Externe Links</h3>
+        <p>Diese Website enthält Links zu externen Diensten (LinkedIn, Instagram, WhatsApp). Beim Anklicken dieser Links verlassen Sie diese Website. Für die Datenschutzpraktiken dieser Drittanbieter ist der Websitebetreiber nicht verantwortlich. Es gelten die jeweiligen Datenschutzrichtlinien der Anbieter:</p>
+        <ul>
+          <li><a href="https://de.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener">LinkedIn Datenschutzrichtlinie</a></li>
+          <li><a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram / Meta Datenschutzrichtlinie</a></li>
+          <li><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Datenschutzrichtlinie</a></li>
+        </ul>
+      </div>
+
+      <div class="legal-block">
+        <h3>5. Google Fonts</h3>
+        <p>Diese Website lädt Schriftarten über Google Fonts (Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA). Dabei wird Ihre IP-Adresse an Google-Server übertragen. Rechtsgrundlage ist das berechtigte Interesse an einer einheitlichen Darstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>6. Ihre Rechte</h3>
+        <p>Sie haben gemäß DSGVO das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer personenbezogenen Daten sowie das Recht auf Datenübertragbarkeit. Da diese Website keine personenbezogenen Daten aktiv verarbeitet, sind diese Rechte in diesem Kontext weitgehend gegenstandslos. Bei Fragen wenden Sie sich an: <a href="mailto:said.business.acc@gmail.com">said.business.acc@gmail.com</a></p>
+      </div>
+
+      <div class="legal-block">
+        <h3>7. Cookies</h3>
+        <p>Diese Website setzt keine eigenen Cookies. GitHub Pages kann technisch notwendige Cookies setzen. Diese dienen ausschließlich dem technischen Betrieb und speichern keine personenbezogenen Daten des Besuchers.</p>
+      </div>
+
+      <div class="legal-block">
+        <h3>8. Aktualität dieser Erklärung</h3>
+        <p>Diese Datenschutzerklärung ist aktuell gültig und hat den Stand: Juni 2025. Sie kann jederzeit angepasst werden, wenn sich die technische Infrastruktur oder rechtliche Anforderungen ändern.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Legal Modals ──
+  function openLegal(id, e) {
+    if (e) e.preventDefault();
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLegal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on overlay click
+  document.querySelectorAll('.legal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) closeLegal(this.id);
+    });
+  });
+  // Close on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.legal-overlay.open').forEach(o => closeLegal(o.id));
+    }
+  });
+
+  // ── Mobile Nav ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // ── Scroll Animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Stagger children in grids ──
+  document.querySelectorAll('.skills-grid, .certs-grid, .projects-list').forEach(grid => {
+    grid.querySelectorAll('.fade-up').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 80}ms`;
+    });
+  });
+
+// ── Smooth scroll for ALL anchor links ──
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href').slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        const navHeight = document.querySelector('nav').offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Nav active state ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+
+  // ── Hero title animation on load ──
+  document.querySelector('.hero-title').style.opacity = '0';
+  document.querySelector('.hero-title').style.transform = 'translateY(20px)';
+  setTimeout(() => {
+    const t = document.querySelector('.hero-title');
+    t.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+    t.style.opacity = '1';
+    t.style.transform = 'translateY(0)';
+  }, 200);
+</script>
+</body>
+</html>
